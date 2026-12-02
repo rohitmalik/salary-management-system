@@ -44,4 +44,10 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # RSpec: Testing framework for Rails application (unit and request specs)
+  gem "rspec-rails"
+
+  # FactoryBot: Provides factories to create test data for RSpec tests
+  gem "factory_bot_rails"
 end

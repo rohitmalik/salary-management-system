@@ -1,0 +1,32 @@
+# Ruby
+*.gem
+*.rbc
+.bundle
+vendor/bundle/
+
+# Rails
+/backend/log/*
+/backend/tmp/*
+/backend/storage/*
+/backend/.env
+/backend/.env.*
+
+# Database
+/backend/config/database.yml
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
