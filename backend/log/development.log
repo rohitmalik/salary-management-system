@@ -269,3 +269,122 @@ Processing by Api::V1::EmployeesController#index as */*
 Completed 200 OK in 8ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
 
 
+Started POST "/api/v1/employees" for ::1 at 2026-12-02 22:32:06 +0530
+Processing by Api::V1::EmployeesController#create as */*
+  Parameters: {"employee"=>{"employee_code"=>"EMP0001", "full_name"=>"Rahul Sharma", "email"=>"[FILTERED]", "job_title"=>"Senior Software Engineer", "country_id"=>1, "department_id"=>1, "salary"=>120000, "joining_date"=>"2024-01-15", "employment_status"=>"active"}}
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mCountry Load (2.1ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mDepartment Load (0.3ms)[0m  [1m[34mSELECT "departments".* FROM "departments" WHERE "departments"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE "employees"."employee_code" = 'EMP0001' LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER('rahul@example.com') LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Create (0.6ms)[0m  [1m[32mINSERT INTO "employees" ("employee_code", "full_name", "email", "job_title", "country_id", "department_id", "salary", "joining_date", "employment_status", "created_at", "updated_at") VALUES ('EMP0001', 'Rahul Sharma', 'rahul@example.com', 'Senior Software Engineer', 1, 1, 120000.0, '2024-01-15', 'active', '2026-12-02 17:02:07.010700', '2026-12-02 17:02:07.010700') RETURNING "id" /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mTRANSACTION (4.6ms)[0m  [1m[35mCOMMIT /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+Completed 201 Created in 41ms (Views: 0.6ms | ActiveRecord: 8.3ms (5 queries, 0 cached) | GC: 0.0ms)
+
+
+Started DELETE "/api/v1/employees/1" for ::1 at 2026-12-02 22:32:14 +0530
+Processing by Api::V1::EmployeesController#destroy as */*
+  Parameters: {"id"=>"1"}
+  [1m[36mEmployee Load (0.5ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = 1 LIMIT 1 /*action='destroy',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:81:in `set_employee'
+Completed 404 Not Found in 2ms (ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordNotFound (Couldn't find Employee with 'id'="1"):
+  
+app/controllers/api/v1/employees_controller.rb:81:in `set_employee'
+Started GET "/api/v1/employees?page=1&per_page=10" for ::1 at 2026-12-02 22:32:26 +0530
+Processing by Api::V1::EmployeesController#index as */*
+  Parameters: {"page"=>"1", "per_page"=>"10"}
+  [1m[36mEmployee Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" /*action='index',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:26:in `index'
+  [1m[36mEmployee Load (0.6ms)[0m  [1m[34mSELECT "employees".* FROM "employees" ORDER BY "employees"."id" ASC LIMIT 10 OFFSET 0 /*action='index',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:32:in `index'
+  [1m[36mCountry Load (0.5ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 /*action='index',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:32:in `index'
+  [1m[36mDepartment Load (0.4ms)[0m  [1m[34mSELECT "departments".* FROM "departments" WHERE "departments"."id" = 1 /*action='index',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:32:in `index'
+Completed 200 OK in 33ms (Views: 0.2ms | ActiveRecord: 2.0ms (4 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/employees" for ::1 at 2026-12-03 13:13:52 +0530
+Processing by Api::V1::EmployeesController#create as */*
+  Parameters: {"employee"=>{"employee_code"=>"EMP0002", "full_name"=>"Amit Verma", "email"=>"[FILTERED]", "job_title"=>"Senior Software Engineer", "country_id"=>1, "department_id"=>1, "salary"=>100000, "joining_date"=>"2023-05-10", "employment_status"=>"active"}}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mCountry Load (0.9ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mDepartment Load (0.6ms)[0m  [1m[34mSELECT "departments".* FROM "departments" WHERE "departments"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE "employees"."employee_code" = 'EMP0002' LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER('amit@example.com') LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Create (1.1ms)[0m  [1m[32mINSERT INTO "employees" ("employee_code", "full_name", "email", "job_title", "country_id", "department_id", "salary", "joining_date", "employment_status", "created_at", "updated_at") VALUES ('EMP0002', 'Amit Verma', 'amit@example.com', 'Senior Software Engineer', 1, 1, 100000.0, '2023-05-10', 'active', '2026-12-03 07:43:52.690185', '2026-12-03 07:43:52.690185') RETURNING "id" /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mTRANSACTION (4.8ms)[0m  [1m[35mCOMMIT /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+Completed 201 Created in 192ms (Views: 1.2ms | ActiveRecord: 19.8ms (5 queries, 0 cached) | GC: 1.4ms)
+
+
+Started POST "/api/v1/employees" for ::1 at 2026-12-03 13:14:06 +0530
+Processing by Api::V1::EmployeesController#create as */*
+  Parameters: {"employee"=>{"employee_code"=>"EMP0003", "full_name"=>"Priya Singh", "email"=>"[FILTERED]", "job_title"=>"HR Manager", "country_id"=>1, "department_id"=>2, "salary"=>80000, "joining_date"=>"2022-03-15", "employment_status"=>"active"}}
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mCountry Load (3.1ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mDepartment Load (0.8ms)[0m  [1m[34mSELECT "departments".* FROM "departments" WHERE "departments"."id" = 2 LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE "employees"."employee_code" = 'EMP0003' LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER('priya@example.com') LIMIT 1 /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mEmployee Create (1.1ms)[0m  [1m[32mINSERT INTO "employees" ("employee_code", "full_name", "email", "job_title", "country_id", "department_id", "salary", "joining_date", "employment_status", "created_at", "updated_at") VALUES ('EMP0003', 'Priya Singh', 'priya@example.com', 'HR Manager', 1, 2, 80000.0, '2022-03-15', 'active', '2026-12-03 07:44:06.899619', '2026-12-03 07:44:06.899619') RETURNING "id" /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+  [1m[36mTRANSACTION (4.6ms)[0m  [1m[35mCOMMIT /*action='create',application='Backend',controller='employees'*/[0m
+  ↳ app/controllers/api/v1/employees_controller.rb:54:in `create'
+Completed 201 Created in 125ms (Views: 4.4ms | ActiveRecord: 10.9ms (5 queries, 0 cached) | GC: 11.6ms)
+
+
+Started GET "/api/v1/analytics/countries/1" for ::1 at 2026-12-03 13:14:16 +0530
+Processing by Api::V1::AnalyticsController#country_statistics as */*
+  Parameters: {"country_id"=>"1"}
+  [1m[36mCountry Load (0.8ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 LIMIT 1 /*action='country_statistics',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:7:in `country_statistics'
+  [1m[36mEmployee Pluck (1.0ms)[0m  [1m[34mSELECT COUNT(*), MIN(salary), MAX(salary), AVG(salary) FROM "employees" WHERE "employees"."country_id" = 1 LIMIT 1 /*action='country_statistics',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:11:in `country_statistics'
+Completed 200 OK in 45ms (Views: 0.6ms | ActiveRecord: 1.7ms (2 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/api/v1/analytics/job_titles?country_id=1" for ::1 at 2026-12-03 13:14:34 +0530
+Processing by Api::V1::AnalyticsController#job_title_statistics as */*
+  Parameters: {"country_id"=>"1"}
+  [1m[36mCountry Load (1.1ms)[0m  [1m[34mSELECT "countries".* FROM "countries" WHERE "countries"."id" = 1 LIMIT 1 /*action='job_title_statistics',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:40:in `job_title_statistics'
+  [1m[36mEmployee Pluck (1.8ms)[0m  [1m[34mSELECT "employees"."job_title", COUNT(*), AVG(salary), MIN(salary), MAX(salary) FROM "employees" WHERE "employees"."country_id" = 1 GROUP BY "employees"."job_title" ORDER BY "employees"."job_title" ASC /*action='job_title_statistics',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:46:in `job_title_statistics'
+Completed 200 OK in 16ms (Views: 1.3ms | ActiveRecord: 2.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/analytics/overview" for ::1 at 2026-12-03 13:14:40 +0530
+Processing by Api::V1::AnalyticsController#overview as */*
+  [1m[36mEmployee Pluck (2.6ms)[0m  [1m[34mSELECT "countries"."id", "countries"."name", "countries"."currency_code", COUNT(*), AVG(employees.salary) FROM "employees" INNER JOIN "countries" ON "countries"."id" = "employees"."country_id" GROUP BY "countries"."id", "countries"."name", "countries"."currency_code" ORDER BY countries.name /*action='overview',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:72:in `overview'
+  [1m[36mEmployee Count (1.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" /*action='overview',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:80:in `overview'
+  [1m[36mCountry Count (2.0ms)[0m  [1m[34mSELECT COUNT(DISTINCT "countries"."id") FROM "countries" INNER JOIN "employees" ON "employees"."country_id" = "countries"."id" /*action='overview',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:81:in `overview'
+  [1m[36mDepartment Count (1.2ms)[0m  [1m[34mSELECT COUNT(DISTINCT "departments"."id") FROM "departments" INNER JOIN "employees" ON "employees"."department_id" = "departments"."id" /*action='overview',application='Backend',controller='analytics'*/[0m
+  ↳ app/controllers/api/v1/analytics_controller.rb:82:in `overview'
+Completed 200 OK in 131ms (Views: 0.3ms | ActiveRecord: 6.7ms (4 queries, 0 cached) | GC: 1.0ms)
+
+
