@@ -38,3 +38,4 @@ frontend/dist/
 .env.*
 !.env.example
 /backend/tmp/cache/
+/backend/config/master.key

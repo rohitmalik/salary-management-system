@@ -14,6 +14,7 @@ Rails.application.routes.draw do
           to: "analytics#job_title_statistics"
       get "countries", to: "master_data#countries"
       get "departments", to: "master_data#departments"
+      get "up" => "rails/health#show", as: :rails_health_check
     end
   end
 end
