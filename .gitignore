@@ -37,3 +37,4 @@ frontend/dist/
 .env
 .env.*
 !.env.example
+/backend/tmp/cache/
