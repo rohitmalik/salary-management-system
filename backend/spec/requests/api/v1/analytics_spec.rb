@@ -45,7 +45,7 @@ RSpec.describe "Analytics API", type: :request do
       expect(result["employee_count"]).to eq(3)
       expect(result.dig("salary", "minimum")).to eq("80000.0")
       expect(result.dig("salary", "maximum")).to eq("120000.0")
-      expect(result.dig("salary", "average")).to eq(100000.0)
+      expect(result.dig("salary", "average")).to eq("100000.0")
     end
   end
 
@@ -61,7 +61,7 @@ RSpec.describe "Analytics API", type: :request do
       end
 
       expect(developer["employee_count"]).to eq(2)
-      expect(developer["average_salary"]).to eq(110000.0)
+      expect(developer["average_salary"]).to eq("110000.0")
     end
 
     it "requires a country_id" do
