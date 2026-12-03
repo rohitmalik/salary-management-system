@@ -1,7 +1,7 @@
 
 "use client";
-
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Users,
   Globe,
@@ -363,10 +363,6 @@ export default function Home() {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  const activeCountry = countries.find(
-    (country) => String(country.id) === selectedCountry
-  );
-
   const navigation = [
     { id: "overview" as Tab, label: "Dashboard", icon: LayoutDashboard },
     { id: "employees" as Tab, label: "Employees", icon: UserRound },
@@ -428,7 +424,7 @@ export default function Home() {
           <div className="mt-12 rounded-xl bg-slate-50 p-4">
             <p className="text-sm font-semibold">HR Workspace</p>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              Manage your organization's employees and salary insights.
+              Manage your organization&apos;s employees and salary insights.
             </p>
           </div>
         </aside>

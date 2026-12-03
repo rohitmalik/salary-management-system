@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "PeoplePulse | Salary Management",
+  description: "Employee management and salary analytics platform",
+};
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -11,12 +16,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
-export const metadata = {
-  title: "PeoplePulse | Salary Management",
-  description:
-    "Employee management and salary analytics platform",
-};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

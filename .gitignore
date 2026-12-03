@@ -29,4 +29,11 @@ frontend/dist/
 
 # OS
 .DS_Store
+# Rails runtime logs
+/backend/log/*
+!/backend/log/.keep
 
+# Environment files
+.env
+.env.*
+!.env.example
