@@ -55,7 +55,7 @@ module Api
           render json: employee_json(employee), status: :created
         else
           render json: { errors: employee.errors.full_messages },
-                 status: :unprocessable_entity
+                 status: :unprocessable_content
         end
       end
 
@@ -65,7 +65,7 @@ module Api
           render json: employee_json(@employee)
         else
           render json: { errors: @employee.errors.full_messages },
-                 status: :unprocessable_entity
+                 status: :unprocessable_content
         end
       end
 

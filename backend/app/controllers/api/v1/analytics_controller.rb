@@ -35,7 +35,7 @@ module Api
       def job_title_statistics
         return render json: {
           error: "country_id is required"
-        }, status: :unprocessable_entity if params[:country_id].blank?
+        }, status: :unprocessable_content if params[:country_id].blank?
 
         country = Country.find(params[:country_id])
 
