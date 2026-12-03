@@ -12,6 +12,8 @@ Rails.application.routes.draw do
 
       get "analytics/job_titles",
           to: "analytics#job_title_statistics"
+      get "countries", to: "master_data#countries"
+      get "departments", to: "master_data#departments"
     end
   end
 end
